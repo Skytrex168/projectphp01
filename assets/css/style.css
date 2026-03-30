@@ -266,3 +266,273 @@ footer .copyright img{
     margin: 3px 5px;
     font-size: 1.5rem;
 }
+
+.small-img-group{
+    display: flex;
+    justify-content: space-between;
+
+
+}
+.small-img-col{
+    flex-basis: 24%;
+}
+
+.single-prouct input{
+    width: 50px;
+    height: 40px;
+    padding-left: 10px;
+    font-size: 16px;
+    margin-right: 10px;
+
+}
+.single-prouct input:focus{
+    outline: none;
+}
+.single-prouct .buy-btn {
+
+    background-color: #fb774b;
+    opacity: 1;
+    transition: 0.0s all;
+}
+.single-prouct .buy-btn:hover {
+    background-color: #222222;
+}
+.product-info {
+  display: flex;
+  align-items: center;
+}
+
+.product-info img {
+  width: 80px;
+  margin-right: 15px;
+}
+
+.product-info p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.remove-btn {
+  color: red;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.edit-btn {
+  margin-left: 10px;
+  color: orange;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  background: #ff6b3d;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 15px 10px;
+}
+.cart-total {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.cart-total table {
+  width: 100%;
+  max-width: 400px;
+  border-top: 3px solid #ff6b3d;
+}
+
+.cart-total td {
+  padding: 10px;
+}
+
+.cart-total td:last-child {
+  text-align: right;
+}
+
+.checkout-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.checkout-container button {
+  background-color: #ff6b3d;
+  border: none;
+  padding: 10px 20px;
+}
+
+#login-form{
+    max-width:400px;
+    margin:auto;
+}
+#login-form input{
+    margin-bottom:15px;
+}
+#login-btn{
+    background:#fb774b;
+    color:white;
+    border:none;
+}
+#login-btn:hover{
+    background:black;
+}
+#register-url{
+    text-decoration:none;
+    color:#fb774b;
+}
+
+#register-form{
+max-width:400px;
+margin:auto;
+}
+
+#register-form input{
+margin-bottom:15px;
+}
+
+#register-btn{
+background:#fb774b;
+color:white;
+border:none;
+width:100%;
+}
+
+#register-btn:hover{
+background:black;
+}
+
+#login-url{
+text-decoration:none;
+color:#fb774b;
+}
+
+#account-form{
+    width: 50%;
+    margin: 35px auto;
+    text-align: center;
+    padding: 20px;
+
+}
+
+#account-form input{
+    margin: 5px auto;
+
+}
+#account-form #change-pass-btn{
+    color: #fff;
+    background-color: #fb774b;
+}
+.account-info #orders-btn,#logout-btn{
+    color: #fb774b;
+    text-decoration: none;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Header (orange bar) */
+.orders-table thead {
+  background-color: #fb774b;
+  color: white;
+}
+
+.orders-table th {
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* Row */
+.orders-table td {
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+/* Product image */
+.product-info img {
+  width: 60px;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* Align date right */
+.text-end {
+  text-align: right;
+}
+
+
+/* CHECKOUT SECTION */
+
+#checkout {
+  padding: 60px 0;
+  background: #f8f8f8;
+}
+
+.checkout-wrapper {
+  width: 60%;
+  margin: auto;
+}
+
+/* Title */
+#checkout h3 {
+  text-align: center;
+  font-weight: 500;
+}
+
+#checkout hr {
+  margin: 10px auto 30px;
+}
+
+/* Inputs */
+#checkout input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* Two columns */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* Full width */
+.form-full {
+  width: 100%;
+}
+
+/* Button alignment */
+.btn-box {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-box button {
+  background-color: #fb774b;
+  padding: 12px 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .checkout-wrapper {
+    width: 90%;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
