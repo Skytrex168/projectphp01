@@ -1,3 +1,34 @@
+<?php 
+session_start();
+
+if(!isset($_SESSION['logged_in'])){
+  header('location: login.php');
+  exit;
+}
+
+
+if(isset($_GET['logout'])){
+  if(isset($_SESSION['logged_in'])){
+    unset($_SESSION['logged_in']);
+    unset($_SESSION['user_email']);
+    unset($_SESSION['user_name']);
+    header('location: login.php');
+    exit;
+  }
+}
+
+
+
+
+
+
+?>
+
+
+
+
+
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -44,7 +75,7 @@
         >
           <ul class="navbar-nav ms-auto">
             <li class="nav-item mx-3">
-              <a class="nav-link" href="">Home</a>
+              <a class="nav-link" href="index.php">Home</a>
             </li>
 
             <li class="nav-item mx-3">
@@ -56,11 +87,11 @@
             </li>
 
             <li class="nav-item mx-3">
-              <a class="nav-link" href="#">Contact Us</a>
+              <a class="nav-link" href="contact.html">Contact Us</a>
             </li>
 
             <li class="nav-item mx-3">
-              <a class="nav-link" href="#">
+              <a class="nav-link" href="cart.php">
                 <i class="far fa-shopping-bag"></i>
               </a>
             </li>
@@ -76,50 +107,91 @@
     </nav>
 
     <section class="my-5 py-5">
-      <div class="container text-center mt-5 pt-5">
-        <h2 class="fw-bold">Login</h2>
+      <div class="container mt-5 pt-5 text-center">
+        <div class="row">
+          <!-- Account Info -->
+          <div class="col-lg-6 col-md-12 col-sm-12">
+            <h3>Account info</h3>
+            <hr class="mx-auto" />
+
+            <p>Name:<span><?php if(isset($_SESSION['user_name'])){echo $_SESSION['user_name'];} ?></span></p>
+            <p><strong>Email:</strong> <?php if(isset($_SESSION['user_email'])){echo $_SESSION['user_email'];} ?></p>
+
+            <a href="#orders">Your Orders</a><br /><br />
+
+            <a href="account.php?logout=1" style="color: #fb774b">Logout</a>
+          </div>
+
+          <!-- Change Password -->
+          <div class="col-lg-6 col-md-12 col-sm-12">
+            <h3>Change Password</h3>
+            <hr class="mx-auto" />
+
+            <form id="account-form">
+              <div class="form-group">
+                <label>Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Password"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Confirm Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Confirm Password"
+                />
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="submit"
+                  class="btn"
+                  id="change-pass-btn"
+                  value="Change Password"
+                />
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orders" class="orders container my-5 py-5 text-center">
+      <div class="container mt-5">
+        <h2 class="font-weight-bolde">Your Orders</h2>
         <hr class="mx-auto" />
       </div>
+      <table class="orders-table mt-5">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th class="text-end">Date</th>
+    </tr>
+  </thead>
 
-      <div class="container">
-        <form id="login-form">
-          <div class="form-group">
-            <label>Email</label>
-            <input
-              type="email"
-              class="form-control"
-              id="login-email"
-              placeholder="Email"
-              required
-            />
-          </div>
+  <tbody>
+    <tr>
+      <td>
+        <div class="product-info d-flex align-items-center">
+          <img src="assets/imgs/image copy 48.png" class="me-3" />
+          <p class="mb-0">White Shoes</p>
+        </div>
+      </td>
 
-          <div class="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              class="form-control"
-              id="login-password"
-              placeholder="Password"
-              required
-            />
-          </div>
+      <td class="text-end">
+        2036-5-8
+      </td>
+    </tr>
+  </tbody>
+</table>
+      </div>
 
-          <div class="form-group text-center">
-            <input
-              type="submit"
-              class="btn w-100"
-              id="login-btn"
-              value="Login"
-            />
-          </div>
-
-          <div class="text-center">
-            <a href="register.html" id="register-url"
-              >Don't have account? Register</a
-            >
-          </div>
-        </form>
+      <div class="checkout-container">
+        <button class="btn btn-primary">Checkout</button>
       </div>
     </section>
 

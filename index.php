@@ -44,7 +44,7 @@
         >
           <ul class="navbar-nav ms-auto">
             <li class="nav-item mx-3">
-              <a class="nav-link" href="">Home</a>
+              <a class="nav-link" href="index.html">Home</a>
             </li>
 
             <li class="nav-item mx-3">
@@ -56,18 +56,18 @@
             </li>
 
             <li class="nav-item mx-3">
-              <a class="nav-link" href="#">Contact Us</a>
+              <a class="nav-link" href="contact.html">Contact Us</a>
             </li>
 
             <li class="nav-item mx-3">
-              <a class="nav-link" href="#">
+              <a class="nav-link" href="cart.php">
                 <i class="far fa-shopping-bag"></i>
               </a>
             </li>
 
             <li class="nav-item mx-3">
-              <a class="nav-link" href="#">
-                <i class="far fa-user"></i>
+              <a class="nav-link" href="account.html">
+              <i class="far fa-user"></i>
               </a>
             </li>
           </ul>
@@ -155,8 +155,13 @@
         <p>Here you can check out our Fieldset Products</p>
       </div>
       <div class="row mx-auto container-fluid">
+
+        <?php include('server/get_featured_products.php'); ?>
+        <?php while($row = $featured_products->fetch_assoc()) { ?>
+
+
         <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 8.png" />
+          <img class="img-fluid mb-3" src="assets/imgs/<?php echo $row['product_image'] ?>" />
 
           <div class="star">
             <i class="fas fa-star"></i>
@@ -166,125 +171,16 @@
             <i class="fas fa-star"></i>
           </div>
 
-          <h5 class="p-name">Polo Ralph Lauren Chief Keef New York</h5>
-          <h4 class="p-price">$105</h4>
-          <button class="buy-btn">Buy Now</button>
+          <h5 class="p-name"><?php echo $row['product_name']; ?></h5>
+          <h4 class="p-price"><?php echo $row['product_price']; ?></h4>
+          <a href="<?php echo "single_product.php?product_id=", $row['product_id'];?>"> <button class="buy-btn">Buy Now</button></a>
         </div>
 
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 11.png" />
+        
+          
 
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
 
-          <h5 class="p-name">Psycho Bunny Wool Varsity Jackets</h5>
-          <h4 class="p-price">$199</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 10.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">Fred Perry</h5>
-          <h4 class="p-price">$118</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 9.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">Lacoste</h5>
-          <h4 class="p-price">$65</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-        <div class="container text-center mt-5 py-5">
-        <h3>POLO BREAND</h3>
-        <hr class="mx-auto" />
-      <div class="row mx-auto container-fluid">
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 23.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">Ralph Lauren Classic New York Polo</h5>
-          <h4 class="p-price">$65</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 24.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">Polo Ralph Lauren Men's</h5>
-          <h4 class="p-price">$50</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 25.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">Polo Ralph Lauren Men's Yankees Rugby Shirt</h5>
-          <h4 class="p-price">$118</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 26.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">
-            Polo Ralph Lauren Yankees long-sleeve Polo Shirt
-          </h5>
-          <h4 class="p-price">$65</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-      </div>
+      <?php } ?>
       </div>
           
          
@@ -311,8 +207,12 @@
         <p>Here you can check out our Amazing Products</p>
       </div>
       <div class="row mx-auto container-fluid">
+      <?php include('server/get_coats.php'); ?>
+      <?php while($row=$coats_products->fetch_assoc()){ ?>
+
+
         <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image.png" />
+          <img class="img-fluid mb-3" src="assets/imgs/<?php echo $row['product_image']; ?>" />
 
           <div class="star">
             <i class="fas fa-star"></i>
@@ -322,60 +222,13 @@
             <i class="fas fa-star"></i>
           </div>
 
-          <h5 class="p-name">U.S.Polo Assn Fleece Lined Windbreaker Jacket</h5>
-          <h4 class="p-price">$150</h4>
+          <h5 class="p-name"><?php echo $row['product_name']; ?></h5>
+          <h4 class="p-price"><?php echo $row['product_price']; ?></h4>
           <button class="buy-btn">Buy Now</button>
         </div>
 
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 12.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">U.S. Polo Assn. men Usa Jacket</h5>
-          <h4 class="p-price">$150</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 14.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">
-            Fjällräven ÖVIK PADDED JACKET - Winter jacket - laurel green
-          </h5>
-          <h4 class="p-price">$350</h4>
-          <button class="buy-btn">Buy Now</button>
-        </div>
-
-        <div class="product text-center col-lg-3 col-md-4 col-sm-12">
-          <img class="img-fluid mb-3" src="assets/imgs/image copy 13.png" />
-
-          <div class="star">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-
-          <h5 class="p-name">
-            LACOSTE Men's Crocodile Denim Jacket in Light Denim
-          </h5>
-          <h4 class="p-price">$120</h4>
-          <button class="buy-btn">Buy Now</button>
+        <?php } ?>
+       
         </div>
       </div>
     </section>

@@ -1,3 +1,77 @@
+<?php
+
+session_start();
+
+include('server/connection.php');
+
+if(isset($_SESSION['logged_in'])){
+  header('location: account.php');
+  exit;
+}
+
+
+
+if(isset($_POST['register'])) {
+
+$name =  $_POST['name'];
+$email =  $_POST['email'];
+$passowrd =  $_POST['password'];
+$confirmPassword =  $_POST['confirmPassword'];
+
+if($passowrd !== $confirmPassword){
+  header('location: register.php?error=passwords dont match');
+
+}else if(strlen($passowrd) < 6){
+  header('location: register.php?error=pasword must be at least 6 charachters');
+
+}else{
+
+                      $stmt1= $conn->prepare("SELECT count(*) FROM users where user_email=?");
+                      $stmt1->bind_param('s',$email);
+                      $stmt1->execute();
+                      $stmt1->bind_result($num_rows);
+                      $stmt1->store_result();
+                      $stmt1->fetch();
+
+                      if($num_rows != 0){
+                        header('location: register.php?error=user with this email already exists');
+                      }else{
+
+
+                              $stmt = $conn->prepare("INSERT INTO users (user_name,user_email,user_password)
+                                                VALUES (?,?,?)");
+
+                              $stmt->bind_param('sss',$name,$email,md5($passowrd));
+
+
+                             if($stmt->execute()){
+                                $_SESSION['user_email'] = $email;
+                                $_SESSION['user_name'] = $name;
+                                $_SESSION['logged_in'] = true;
+                                header('location: account.php?register=You registered successfully');
+
+
+
+                             }else{
+                                  header('location: register.php?error=could not create an account at the moment');
+
+                             }
+
+                  }
+
+            }
+
+
+
+}
+
+
+?>
+
+
+
+
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -108,13 +182,15 @@
       </div>
 
       <div class="container">
-        <form id="register-form">
+        <form id="register-form" method="POST" action="register.php">
+          <p style="color: red;"><?php if(isset($_GET['error'])){ echo $_GET['error']; }?></p>
           <div class="form-group">
             <label>Name</label>
             <input
               type="text"
               class="form-control"
               placeholder="Name"
+              name="name"
               required
             />
           </div>
@@ -123,26 +199,29 @@
             <label>Email</label>
             <input
               type="email"
+              name="email"
               class="form-control"
               placeholder="Email"
               required
             />
           </div>
 
-          <div class="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              class="form-control"
-              placeholder="Password"
-              required
-            />
-          </div>
+                      <div class="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Password"
+                required
+              />
+            </div>
 
           <div class="form-group">
             <label>Confirm Password</label>
             <input
               type="password"
+              name="confirmPassword"
               class="form-control"
               placeholder="Confirm Password"
               required
@@ -154,12 +233,13 @@
               type="submit"
               id="register-btn"
               value="Register"
+              name="register"
               class="btn"
             />
           </div>
 
           <div class="text-center">
-            <a href="login.html" id="login-url"
+            <a href="login.php" id="login-url"
               >Do you have an account? Login</a
             >
           </div>

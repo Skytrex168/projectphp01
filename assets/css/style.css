@@ -536,3 +536,7 @@ color:#fb774b;
     flex-direction: column;
   }
 }
+
+#content span {
+    color: #fb774b;
+}

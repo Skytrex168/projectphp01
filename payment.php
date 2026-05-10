@@ -1,3 +1,14 @@
+<?php 
+
+session_start();
+
+
+
+
+?>
+
+
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,17 +27,21 @@
     />
 
     <link rel="stylesheet" href="assets/css/style.css" />
-  </head>
+        
+    
 
+
+
+  </head>
   <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+      
       <div class="container">
+        
         <a class="navbar-brand" href="#">
-          <img
-            src="assets/imgs/image copy 28.png"
-            alt="logo"
-            class="brand"
-          />SHOP FOR MAN
+          
+          <img src="assets/imgs/image copy 28.png" alt="logo"  class="brand">SHOP FOR MAN
+          
         </a>
 
         <button
@@ -75,96 +90,31 @@
       </div>
     </nav>
 
-    <section class="my-5 py-5">
-      <div class="container mt-5 pt-5 text-center">
-        <div class="row">
-          <!-- Account Info -->
-          <div class="col-lg-6 col-md-12 col-sm-12">
-            <h3>Account info</h3>
-            <hr class="mx-auto" />
 
-            <p><strong>Name:</strong> Vibol</p>
-            <p><strong>Email:</strong> vibol82@gmail.com</p>
 
-            <a href="#">Your Orders</a><br /><br />
 
-            <a href="#" style="color: #fb774b">Logout</a>
-          </div>
 
-          <!-- Change Password -->
-          <div class="col-lg-6 col-md-12 col-sm-12">
-            <h3>Change Password</h3>
-            <hr class="mx-auto" />
-
-            <form id="account-form">
-              <div class="form-group">
-                <label>Password</label>
-                <input
-                  type="password"
-                  class="form-control"
-                  placeholder="Password"
-                />
-              </div>
-
-              <div class="form-group">
-                <label>Confirm Password</label>
-                <input
-                  type="password"
-                  class="form-control"
-                  placeholder="Confirm Password"
-                />
-              </div>
-
-              <div class="form-group">
-                <input
-                  type="submit"
-                  class="btn"
-                  id="change-pass-btn"
-                  value="Change Password"
-                />
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="orders container my-5 py-5 text-center">
-      <div class="container mt-5">
-        <h2 class="font-weight-bolde">Your Orders</h2>
+<section class="mt-5 py-5">
+    <div class="container text-center mt-5 py-5">
+        <h3>PAY MENT</h3>
         <hr class="mx-auto" />
-      </div>
-      <table class="orders-table mt-5">
-  <thead>
-    <tr>
-      <th>Product</th>
-      <th class="text-end">Date</th>
-    </tr>
-  </thead>
+</div>
+<div class="mx-auto container text-center">
+    <p><?php echo $_GET['order_status']; ?></p>
+    <p>Total payment: $<?php echo $_SESSION['total']; ?></p>
+    <input class="btn btn-primary" type="submit" value="Pay Now" />
 
-  <tbody>
-    <tr>
-      <td>
-        <div class="product-info d-flex align-items-center">
-          <img src="assets/imgs/image copy 48.png" class="me-3" />
-          <p class="mb-0">White Shoes</p>
-        </div>
-      </td>
+</div>
+</section>
 
-      <td class="text-end">
-        2036-5-8
-      </td>
-    </tr>
-  </tbody>
-</table>
-      </div>
 
-      <div class="checkout-container">
-        <button class="btn btn-primary">Checkout</button>
-      </div>
-    </section>
 
-    <footer class="copyright mt-5 py-5">
+
+
+
+
+
+ <footer class="copyright mt-5 py-5">
       <div class="row container mx-auto pt-5">
         <div class="footer-one col-lg-3 col-md-6 col-sm-12">
           <img src="assets/imgs/image copy .png" />
@@ -252,6 +202,6 @@
         </div>
       </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
-</html>
+    <script>
